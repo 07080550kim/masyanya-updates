@@ -1,0 +1,55 @@
+# Основные зависимости для чат-приложения с Firebase и DeepSeek API
+
+# Kivy и KivyMD для интерфейса
+kivy>=2.1.0
+kivymd>=1.1.1
+
+# Firebase Admin SDK
+firebase-admin>=6.2.0
+
+# HTTP запросы для API
+requests>=2.31.0
+urllib3>=2.0.0
+
+# Парсинг HTML для Google Drive
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Google Drive API
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.1
+google-auth-oauthlib>=1.0.0
+
+# Безопасность и аутентификация
+bcrypt>=4.0.0
+pyjwt>=2.8.0
+
+# Дополнительные утилиты
+python-dotenv>=1.0.0
+Pillow>=10.0.0
+certifi>=2023.7.22
+
+# Для работы с медиафайлами
+python-magic>=0.4.27
+
+# Логирование и обработка ошибок
+colorlog>=6.7.0
+
+# Для работы с датами и временем
+python-dateutil>=2.8.2
+
+# Криптография (может потребоваться для Firebase)
+cryptography>=41.0.0
+
+# Дополнительные зависимости для Windows
+pywin32>=306; sys_platform == "win32"
+
+# Системные уведомления
+plyer>=2.1.0
+
+# Старые зависимости (сохранены для совместимости)
+SpeechRecognition
+PyAudio
+gTTS
+playsound3
+textblob

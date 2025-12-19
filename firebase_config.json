@@ -1,0 +1,10 @@
+{
+  "web_api_key": "AIzaSyBPOhacHpgzr7vT4ZGIOmbfBA-0S-O-5VY",
+  "project_id": "masyanya-app-firebase",
+  "auth_domain": "masyanya-app-firebase.firebaseapp.com",
+  "database_url": "https://masyanya-app-firebase-default-rtdb.firebaseio.com",
+  "storage_bucket": "masyanya-app-firebase.appspot.com",
+  "messaging_sender_id": "123456789012",
+  "app_id": "1:123456789012:web:abcdef123456789012345678",
+  "use_rest_api": true
+}

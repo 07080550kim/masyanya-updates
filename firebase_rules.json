@@ -1,0 +1,42 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "$uid === auth.uid || root.child('users').child(auth.uid).child('contacts').child($uid).exists()",
+        ".write": "$uid === auth.uid",
+        "email": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9._%+-]+@gmail\\.com$/)"
+        },
+        "username": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 20"
+        },
+        "contacts": {
+          "$contact_uid": {
+            ".read": "$uid === auth.uid",
+            ".write": "$uid === auth.uid"
+          }
+        }
+      }
+    },
+    "messages": {
+      "$chat_id": {
+        ".read": "root.child('chats').child($chat_id).child('participants').child(auth.uid).exists()",
+        ".write": "root.child('chats').child($chat_id).child('participants').child(auth.uid).exists()",
+        "$message_id": {
+          ".validate": "newData.hasChildren(['sender', 'text', 'timestamp', 'moderated']) && newData.child('sender').val() === auth.uid"
+        }
+      }
+    },
+    "chats": {
+      "$chat_id": {
+        ".read": "data.child('participants').child(auth.uid).exists()",
+        ".write": "data.child('participants').child(auth.uid).exists()",
+        "participants": {
+          "$uid": {
+            ".write": "$uid === auth.uid || data.child(auth.uid).exists()"
+          }
+        }
+      }
+    }
+  }
+}
